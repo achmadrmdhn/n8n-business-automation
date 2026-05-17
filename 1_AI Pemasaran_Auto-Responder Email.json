@@ -1,0 +1,109 @@
+{
+  "name": "Workflow_Tugas 1_Implementasi AI Pemasaran",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Pendaftaran SIB Mandiri NF Academy Batch-4",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nama",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Kelas",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AI for Business"
+                  },
+                  {
+                    "option": "Codeless Data Science"
+                  },
+                  {
+                    "option": "DevOps Engineer"
+                  },
+                  {
+                    "option": "Digital Marketing"
+                  },
+                  {
+                    "option": "Fullstack Developer"
+                  },
+                  {
+                    "option": "Mobile Apps Developer"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -208,
+        -64
+      ],
+      "id": "928718ad-a759-4146-b92f-a062c42ecc7e",
+      "name": "On form submission",
+      "webhookId": "f057fded-fc73-456b-9ed9-5bc94cd9a198"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Informasi Pendaftaran SIB Mandiri NF Academy Batch 4",
+        "message": "=<!DOCTYPE html> <html> <head>   <style>     /* Reset dasar untuk kompatibilitas email client */     body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0ebf8; }     .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }     .header { background-color: #673ab7; /* Warna Ungu Google Form */ color: #ffffff; padding: 24px; text-align: center; }     .header h1 { margin: 0; font-size: 20px; font-weight: 600; }     .content { padding: 30px; color: #333333; line-height: 1.6; }     .data-box { background-color: #f8f9fa; border-left: 4px solid #673ab7; padding: 15px; margin: 20px 0; border-radius: 4px; }     .data-row { margin-bottom: 10px; }     .label { font-weight: bold; color: #5f6368; font-size: 14px; }     .value { color: #202124; font-size: 16px; }     .footer { background-color: #f8f9fa; padding: 20px; text-align: center; font-size: 12px; color: #888888; border-top: 1px solid #eeeeee; }     .button { display: inline-block; background-color: #673ab7; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 4px; margin-top: 20px; font-weight: bold; }   </style> </head> <body>    <div class=\"container\">     <div class=\"header\">       <h1>Konfirmasi Pendaftaran<br>SIB Mandiri Batch 4 NF Academy</h1>     </div>      <div class=\"content\">       <p>Halo <strong>{{ $json[\"Nama\"] }}</strong>,</p>              <p>Terima kasih telah melakukan pendaftaran. Data Anda telah berhasil kami terima di sistem NF Academy.</p>              <p>Berikut adalah rincian data yang Anda kirimkan:</p>        <div class=\"data-box\">         <div class=\"data-row\">           <div class=\"label\">Nama Lengkap</div>           <div class=\"value\">{{ $json[\"Nama\"] }}</div>         </div>                  <div class=\"data-row\">           <div class=\"label\">Email Terdaftar</div>           <div class=\"value\">{{ $json[\"Email\"] }}</div>         </div>          <div class=\"data-row\">           <div class=\"label\">Kelas Pilihan</div>           <div class=\"value\">{{ $json[\"Kelas\"] }}</div>         </div>       </div>        <p>Mohon cek kembali data di atas. Jika ada kesalahan atau pertanyaan lebih lanjut, silakan balas email ini.</p>              <p>Selanjutnya, tim kami akan melakukan verifikasi dan menghubungi Anda untuk langkah berikutnya.</p>              <br>       <p>Salam hangat,<br><strong>Tim Penerimaan NF Academy</strong></p>     </div>      <div class=\"footer\">       &copy; 2025 NF Academy. All rights reserved.<br>       Email ini dikirim secara otomatis melalui sistem pendaftaran.     </div>   </div>  </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -64
+      ],
+      "id": "4c018d54-06b4-49ed-9cb9-564a086bfacb",
+      "name": "Send a message",
+      "webhookId": "e115da3a-a0af-4cd1-9306-951bdebae172",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "B2jqiS4vZ4Hr83R7",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0b2d11bf-ba27-4d5e-b45d-45fbcdb6b7d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "70a9ae043e7e0e80fd8335c871690d0675c3127f420c69142ea81805e3d702c8"
+  },
+  "id": "B2XIUO4xcsngvlxQ",
+  "tags": []
+}
